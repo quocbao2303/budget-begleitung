@@ -6,12 +6,12 @@ import { articles, minutes, pillarName } from "../lib/content";
 const all = await articles();
 const byId = (id: string) => all.find((a) => a.data.id === id)!;
 const feature = byId("A01");
-const rail = ["A07", "A10", "A20", "A06"];
+const rail = ["A21", "A10", "A20", "A06"];
 const essentials = ["A02", "A03", "A11", "A12", "A14"];
 const sections = [
   { pillar: "budgetieren", ids: ["A04", "A05"] },
   { pillar: "beantragen", ids: ["A13"] },
-  { pillar: "begleiten", ids: ["A08", "A09"] },
+  { pillar: "begleiten", ids: ["A07", "A08", "A09"] },
   { pillar: "beobachten", ids: ["A16", "A17", "A18"] },
 ];
 ---
@@ -99,7 +99,11 @@ const sections = [
         <div
           class:list={[
             "card-grid",
-            { "two-up": s.ids.length === 2, "single-wide": s.ids.length === 1 },
+            {
+              "two-up": s.ids.length === 2,
+              "three-up": s.ids.length === 3,
+              "single-wide": s.ids.length === 1,
+            },
           ]}
         >
           {s.ids.map((id) => (

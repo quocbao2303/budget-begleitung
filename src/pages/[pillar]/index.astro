@@ -9,7 +9,9 @@ export function getStaticPaths() {
   }));
 }
 const { pillar: p } = Astro.props;
-const items = (await articles()).filter((a) => a.data.pillar === p.id);
+const items = (await articles())
+  .reverse()
+  .filter((a) => a.data.pillar === p.id);
 ---
 
 <BaseLayout title={`${p.name}: ${p.title}`} description={p.intro}>

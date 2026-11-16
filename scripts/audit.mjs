@@ -40,18 +40,28 @@ for (const f of files) {
   )
     errors.push(f + ": expected noindex");
 }
-if (articles !== 20) errors.push("Expected 20 articles, found " + articles);
-if (external.length !== 8 || new Set(external.map((x) => x.href)).size !== 8)
+if (articles !== 21) errors.push("Expected 21 articles, found " + articles);
+if (external.length !== 9 || new Set(external.map((x) => x.href)).size !== 9)
   errors.push(
-    "Expected eight unique external link occurrences, got " + external.length,
+    "Expected nine unique external link occurrences, got " + external.length,
   );
-const newArticle = files.find((f) => f.includes("pflegehilfsmittel-zum-verbrauch"));
-if (newArticle) {
+const a20Article = files.find((f) => f.includes("pflegehilfsmittel-zum-verbrauch"));
+if (a20Article) {
+  const a20Page = fs.readFileSync(path.join("dist", a20Article), "utf8");
+  const a20External = [...a20Page.matchAll(/<a\b[^>]*href="(https?:[^\"]+)"[^>]*>/g)]
+    .map((m) => m[1]).filter((href) => !href.startsWith("https://budget-begleitung.de/"));
+  if (a20External.length !== 1)
+    errors.push("A20 must contain exactly one external link, found " + a20External.length);
+}
+const newArticle = files.find((f) => f.includes("24h-betreuung-frankfurt-thalpos"));
+if (!newArticle) {
+  errors.push("Missing A21 article 24h-betreuung-frankfurt-thalpos");
+} else {
   const newPage = fs.readFileSync(path.join("dist", newArticle), "utf8");
   const articleExternal = [...newPage.matchAll(/<a\b[^>]*href="(https?:[^\"]+)"[^>]*>/g)]
     .map((m) => m[1]).filter((href) => !href.startsWith("https://budget-begleitung.de/"));
-  if (articleExternal.length !== 1)
-    errors.push("A20 must contain exactly one external link, found " + articleExternal.length);
+  if (articleExternal.length !== 1 || articleExternal[0] !== "https://thalpos.de")
+    errors.push("A21 must contain exactly one external link to https://thalpos.de, found " + JSON.stringify(articleExternal));
 }
 if (external.some((x) => /nofollow|sponsored|ugc/.test(x.tag)))
   errors.push("Non-followed launch source");

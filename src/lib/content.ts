@@ -91,4 +91,6 @@ export const imageAlt: Record<string, string> = {
     "Blanko-Kalender, Brief und Notizbuch auf einem sonnigen Schreibtisch; ein kleiner terrakottafarbener Marker steht für die Frist.",
   "pflegehilfsmittel-verbrauch":
     "Abstraktes Stillleben mit gefalteter Bettschutzeinlage, Einmalhandschuhen, Maske und unbeschrifteter Desinfektionsflasche auf matten Papierschichten.",
+  "frankfurt-begleitung-haus":
+    "Ein ruhiges Papierzimmer mit rundem Tisch, kleiner Lampe und offenem Blick auf eine abstrahierte Flussbiegung und Stadtsilhouette; zwei ferne Rückenansichten deuten Alltagsbegleitung zu Hause an.",
 };

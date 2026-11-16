@@ -70,15 +70,15 @@ test("real archive pagination, filter and denied storage fallback", async ({
   );
   await page.getByRole("link", { name: "Weitere Beiträge" }).click();
   await expect(page.locator("[data-archive-grid]>.article-card")).toHaveCount(
-    18,
+    21,
   );
   const ids = await page
     .locator("[data-article]")
     .evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.article));
-  expect(new Set(ids).size).toBe(18);
+  expect(new Set(ids).size).toBe(21);
   await page.locator("#pillar-filter").selectOption("begleiten");
   await expect(page.locator("[data-archive-grid]>.article-card")).toHaveCount(
-    4,
+    5,
   );
   await page.locator("#format-filter").selectOption("Analyse");
   await expect(page.locator("[data-archive-status]")).toContainText(
@@ -160,7 +160,7 @@ test("reading progress ends before footer, copy and no-JS text", async ({
   ).toBeVisible();
   await p.goto("/suche/");
   await p
-    .getByText("Alle 18 Beiträge der Startausgabe", { exact: true })
+    .getByText("Alle 21 Beiträge im Magazin", { exact: true })
     .click();
   await expect(
     p.getByRole("link", {
@@ -261,4 +261,42 @@ test("production CSP permits local WebAssembly search", async ({ page }) => {
     page.locator("#search-dialog .search-results article").first(),
   ).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test("A21 Frankfurt live-in care guide renders figures, tables, image and single dofollow link", async ({
+  page,
+}) => {
+  await page.goto("/begleiten/24h-betreuung-frankfurt-thalpos/");
+  await dismiss(page);
+  await expect(page.locator("#article-body table")).toHaveCount(3);
+  await expect(page.locator("#article-body figure.editorial-figure")).toHaveCount(2);
+  await expect(page.locator("#article-body pre, #article-body code")).toHaveCount(0);
+  const figBoxes = await page
+    .locator("#article-body figure.editorial-figure svg")
+    .evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height));
+  expect(figBoxes.every((h) => h > 100)).toBe(true);
+  const heroLoaded = await page
+    .locator(".article-hero img")
+    .evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
+  expect(heroLoaded).toBe(true);
+  const extLinks = await page
+    .locator('#article-body a[href^="http"]')
+    .evaluateAll((els) =>
+      els
+        .map((a) => ({
+          href: a.getAttribute("href"),
+          rel: a.getAttribute("rel") || "",
+        }))
+        .filter((x) => !x.href?.startsWith("https://budget-begleitung.de/")),
+    );
+  expect(extLinks).toEqual([{ href: "https://thalpos.de", rel: "" }]);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > window.innerWidth,
+  );
+  expect(overflow).toBe(false);
+  const axe = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(axe.violations).toEqual([]);
 });

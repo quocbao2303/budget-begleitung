@@ -790,12 +790,54 @@ summary:focus-visible {
   width: 100%;
   margin: 30px 0;
   line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.prose .table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 30px 0;
+  -webkit-overflow-scrolling: touch;
+}
+.prose .table-wrap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.prose .table-wrap table {
+  margin: 0;
+}
+.prose figure.editorial-figure {
+  margin: 36px 0;
+  padding: 24px 24px 20px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--accent);
+}
+.prose figure.editorial-figure .figure-title {
+  margin: 0 0 14px;
+  font: 500 13px/1.4 var(--sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.prose figure.editorial-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.prose figure.editorial-figure figcaption {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font: 13px/1.55 var(--sans);
+  color: var(--muted);
 }
 .prose th,
 .prose td {
   padding: 15px 10px;
   border-bottom: 1px solid var(--rule);
   text-align: left;
+  vertical-align: top;
 }
 .prose th {
   font: 500 12px/1.4 var(--sans);
@@ -2021,6 +2063,10 @@ dialog::backdrop {
   .prose table {
     font-size: 12px;
   }
+  .prose figure.editorial-figure {
+    margin: 28px 0;
+    padding: 16px 14px 14px;
+  }
   .prose th {
     font-size: 10px;
   }
@@ -2453,6 +2499,12 @@ dialog::backdrop {
 .card-grid.two-up > .article-card:nth-child(2n):after {
   display: none;
 }
+.card-grid.three-up {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.card-grid.three-up > .article-card:nth-child(3n):after {
+  display: none;
+}
 .card-grid.single-wide {
   grid-template-columns: 1fr;
 }
@@ -2487,8 +2539,20 @@ dialog::backdrop {
   max-width: 650px;
   margin: auto;
 }
+@media (max-width: 1079px) {
+  .card-grid.three-up {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .card-grid.three-up > .article-card:nth-child(3n):after {
+    display: block;
+  }
+  .card-grid.three-up > .article-card:nth-child(2n):after {
+    display: none;
+  }
+}
 @media (max-width: 739px) {
   .card-grid.two-up,
+  .card-grid.three-up,
   .card-grid.single-wide {
     display: block;
   }
