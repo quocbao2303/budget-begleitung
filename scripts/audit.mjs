@@ -40,7 +40,7 @@ for (const f of files) {
   )
     errors.push(f + ": expected noindex");
 }
-if (articles !== 21) errors.push("Expected 21 articles, found " + articles);
+if (articles !== 22) errors.push("Expected 22 articles, found " + articles);
 if (external.length !== 9 || new Set(external.map((x) => x.href)).size !== 9)
   errors.push(
     "Expected nine unique external link occurrences, got " + external.length,
@@ -62,6 +62,16 @@ if (!newArticle) {
     .map((m) => m[1]).filter((href) => !href.startsWith("https://budget-begleitung.de/"));
   if (articleExternal.length !== 1 || articleExternal[0] !== "https://thalpos.de")
     errors.push("A21 must contain exactly one external link to https://thalpos.de, found " + JSON.stringify(articleExternal));
+}
+const a22Article = files.find((f) => f.includes("pflegeunterstuetzungsgeld-akutfall"));
+if (!a22Article) {
+  errors.push("Missing A22 article pflegeunterstuetzungsgeld-akutfall");
+} else {
+  const a22Page = fs.readFileSync(path.join("dist", a22Article), "utf8");
+  const a22External = [...a22Page.matchAll(/<a\b[^>]*href=\"(https?:[^\"]+)\"[^>]*>/g)]
+    .map((m) => m[1]).filter((href) => !href.startsWith("https://budget-begleitung.de/"));
+  if (a22External.length !== 0)
+    errors.push("A22 must contain zero external links, found " + JSON.stringify(a22External));
 }
 if (external.some((x) => /nofollow|sponsored|ugc/.test(x.tag)))
   errors.push("Non-followed launch source");
